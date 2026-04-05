@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>M Muzammil Irshad — ML Engineer & Researcher</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --gold:#C9A84C;--gold-light:#E8C97A;--gold-dim:#7a6130;
+  --bg:#0A0A0C;--bg2:#111116;--bg3:#18181F;
+  --text:#F0EDE6;--text-muted:#7A7870;--text-soft:#B8B4AC;
+  --border:rgba(201,168,76,0.15);--border-bright:rgba(201,168,76,0.45);
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Outfit',sans-serif;font-weight:300;overflow-x:hidden;cursor:none}
+.cursor{position:fixed;width:8px;height:8px;background:var(--gold);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:transform 0.1s}
+.cursor-ring{position:fixed;width:36px;height:36px;border:1px solid rgba(201,168,76,0.5);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:all 0.15s ease}
+nav{position:fixed;top:0;left:0;right:0;z-index:500;display:flex;justify-content:space-between;align-items:center;padding:1.5rem 4rem;background:linear-gradient(to bottom,rgba(10,10,12,0.95),transparent);backdrop-filter:blur(2px)}
+.nav-logo{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:300;color:var(--gold);letter-spacing:2px;text-decoration:none}
+.nav-links{display:flex;gap:2.5rem;list-style:none}
+.nav-links a{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--text-muted);text-decoration:none;transition:color 0.3s}
+.nav-links a:hover{color:var(--gold)}
+.hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;position:relative;overflow:hidden}
+.hero::after{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(201,168,76,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(201,168,76,0.03) 1px,transparent 1px);background-size:60px 60px;pointer-events:none}
+.hero-glow{position:absolute;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(201,168,76,0.06) 0%,transparent 70%);right:-100px;top:50%;transform:translateY(-50%);pointer-events:none}
+.hero-left{display:flex;flex-direction:column;justify-content:center;padding:8rem 4rem 4rem 6rem;position:relative;z-index:2}
+.hero-eyebrow{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:2rem;opacity:0;animation:fadeUp 0.8s ease 0.2s forwards;display:flex;align-items:center;gap:12px}
+.hero-eyebrow::before,.hero-eyebrow::after{content:'';display:inline-block;width:40px;height:1px;background:var(--gold);flex-shrink:0}
+.hero-name{font-family:'Cormorant Garamond',serif;font-size:clamp(52px,6vw,88px);font-weight:300;line-height:1.0;letter-spacing:-1px;color:var(--text);opacity:0;animation:fadeUp 0.9s ease 0.4s forwards}
+.hero-name em{font-style:italic;color:var(--gold-light)}
+.hero-tagline{margin-top:1.5rem;font-size:13px;letter-spacing:3px;text-transform:uppercase;color:var(--text-muted);opacity:0;animation:fadeUp 0.9s ease 0.6s forwards}
+.hero-desc{margin-top:2rem;font-size:15px;line-height:1.9;color:var(--text-soft);max-width:400px;opacity:0;animation:fadeUp 0.9s ease 0.8s forwards}
+.hero-cta{margin-top:3rem;display:flex;gap:1.5rem;align-items:center;opacity:0;animation:fadeUp 0.9s ease 1s forwards}
+.btn-gold{display:inline-block;padding:13px 32px;border:1px solid var(--gold);color:var(--gold);font-family:'Outfit',sans-serif;font-size:11px;letter-spacing:2.5px;text-transform:uppercase;text-decoration:none;transition:all 0.3s ease;position:relative;overflow:hidden}
+.btn-gold::before{content:'';position:absolute;inset:0;background:var(--gold);transform:translateX(-101%);transition:transform 0.3s ease;z-index:-1}
+.btn-gold:hover{color:var(--bg)}.btn-gold:hover::before{transform:translateX(0)}
+.btn-ghost{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--text-muted);text-decoration:none;transition:color 0.3s;display:flex;align-items:center;gap:8px}
+.btn-ghost:hover{color:var(--text)}.btn-ghost::after{content:'→';transition:transform 0.3s}.btn-ghost:hover::after{transform:translateX(4px)}
+.hero-right{display:flex;align-items:center;justify-content:center;position:relative;padding:6rem 4rem}
+.hero-visual{position:relative;width:340px;height:340px;opacity:0;animation:fadeIn 1.2s ease 0.8s forwards}
+.avatar-ring{position:absolute;inset:0;border-radius:50%;border:1px solid var(--border-bright);animation:spin 20s linear infinite}
+.avatar-ring::before{content:'';position:absolute;top:-4px;left:50%;width:8px;height:8px;background:var(--gold);border-radius:50%;transform:translateX(-50%)}
+.avatar-ring-2{position:absolute;inset:24px;border-radius:50%;border:1px dashed rgba(201,168,76,0.2);animation:spin 30s linear infinite reverse}
+.avatar-core{position:absolute;inset:48px;border-radius:50%;background:linear-gradient(135deg,var(--bg3),var(--bg2));border:1px solid var(--border-bright);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.avatar-initials{font-family:'Cormorant Garamond',serif;font-size:72px;font-weight:300;color:var(--gold);letter-spacing:-2px;line-height:1;opacity:0.85}
+.stats-float{position:absolute;background:rgba(17,17,22,0.95);border:1px solid var(--border);padding:14px 20px;backdrop-filter:blur(10px)}
+.stats-float.s1{bottom:30px;left:-20px}
+.stats-float.s2{top:40px;right:-30px}
+.stats-float.s3{top:50%;right:-50px;transform:translateY(-50%)}
+.stat-val{font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--gold);font-weight:300;line-height:1}
+.stat-label{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--text-muted);margin-top:4px}
+section{padding:7rem 6rem;position:relative}
+.section-tag{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:12px;margin-bottom:1rem}
+.section-tag::before{content:'';width:30px;height:1px;background:var(--gold)}
+.section-title{font-family:'Cormorant Garamond',serif;font-size:clamp(36px,4vw,58px);font-weight:300;line-height:1.1;letter-spacing:-0.5px;margin-bottom:4rem}
+.section-title em{font-style:italic;color:var(--gold-light)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:start}
+.about-text{font-size:16px;line-height:2;color:var(--text-soft)}
+.about-text p+p{margin-top:1.5rem}
+.about-detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);border:1px solid var(--border)}
+.about-detail-item{background:var(--bg2);padding:1.5rem}
+.detail-label{font-size:9px;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold-dim);margin-bottom:8px}
+.detail-val{font-family:'Cormorant Garamond',serif;font-size:18px;color:var(--text);font-weight:300}
+.cgpa-highlight{font-family:'Cormorant Garamond',serif;font-size:48px;color:var(--gold);font-weight:300;line-height:1;display:block;margin-bottom:4px}
+.projects-section{background:var(--bg2)}
+.projects-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border)}
+.project-card{background:var(--bg);padding:2.5rem 2rem;position:relative;overflow:hidden;transition:background 0.4s ease;cursor:default}
+.project-card::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(to right,transparent,var(--gold),transparent);transform:scaleX(0);transition:transform 0.4s ease}
+.project-card:hover{background:var(--bg3)}.project-card:hover::before{transform:scaleX(1)}
+.project-num{font-family:'Cormorant Garamond',serif;font-size:11px;color:var(--gold-dim);letter-spacing:2px;margin-bottom:1.5rem}
+.project-domain{font-size:9px;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold);margin-bottom:0.75rem}
+.project-title{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:300;color:var(--text);line-height:1.3;margin-bottom:1rem}
+.project-desc{font-size:13px;line-height:1.8;color:var(--text-muted)}
+.project-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:1.5rem}
+.ptag{font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold-dim);border:1px solid var(--border);padding:4px 10px}
+.project-card.featured{grid-column:span 2;background:linear-gradient(135deg,var(--bg3),var(--bg));border-right:1px solid var(--border)}
+.project-card.featured .project-title{font-size:30px}
+.project-card.featured .project-desc{font-size:14px;max-width:560px}
+.in-progress{display:inline-flex;align-items:center;gap:6px;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-top:1rem}
+.in-progress::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--gold);animation:pulse 2s ease infinite}
+.skills-layout{display:grid;grid-template-columns:1fr 2fr;gap:6rem;align-items:start}
+.skill-cat-title{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:1.5rem;padding-bottom:0.75rem;border-bottom:1px solid var(--border)}
+.skill-bar-item{margin-bottom:1.25rem}
+.skill-bar-label{display:flex;justify-content:space-between;font-size:12px;color:var(--text-soft);letter-spacing:1px;margin-bottom:8px}
+.skill-bar-track{height:1px;background:var(--border);position:relative;overflow:visible}
+.skill-bar-fill{height:100%;background:linear-gradient(to right,var(--gold-dim),var(--gold));position:relative;transform:scaleX(0);transform-origin:left;transition:transform 1.4s cubic-bezier(0.4,0,0.2,1)}
+.skill-bar-fill.go{transform:scaleX(1)}
+.skill-bar-fill::after{content:'';position:absolute;right:0;top:50%;transform:translateY(-50%);width:5px;height:5px;background:var(--gold);border-radius:50%}
+.skill-pills{display:flex;flex-wrap:wrap;gap:10px}
+.skill-pill{padding:8px 18px;border:1px solid var(--border);font-size:11px;letter-spacing:1.5px;color:var(--text-muted);text-transform:uppercase;transition:all 0.3s}
+.skill-pill:hover{border-color:var(--gold);color:var(--gold);background:rgba(201,168,76,0.05)}
+.sub-lbl{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--gold-dim);display:block;margin:1.2rem 0 0.6rem}
+.sub-lbl:first-child{margin-top:0}
+.research-section{background:var(--bg2)}
+.research-card{border:1px solid var(--border);padding:3rem;position:relative;max-width:900px;margin:0 auto}
+.research-card::before{content:'';position:absolute;top:0;left:0;width:3px;height:100%;background:linear-gradient(to bottom,transparent,var(--gold),transparent)}
+.research-domain{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:1rem}
+.research-title{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:300;color:var(--text);margin-bottom:1.5rem;line-height:1.3}
+.research-desc{font-size:15px;line-height:1.9;color:var(--text-soft)}
+.research-meta{display:flex;flex-wrap:wrap;gap:3rem;margin-top:2.5rem;padding-top:2rem;border-top:1px solid var(--border)}
+.rm-label{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--gold-dim);margin-bottom:4px}
+.rm-val{font-size:13px;color:var(--text-soft)}
+.contact-inner{max-width:700px;margin:0 auto;text-align:center}
+.contact-inner .section-tag{justify-content:center}
+.contact-inner .section-tag::before{display:none}
+.contact-links{display:flex;justify-content:center;gap:2rem;margin-top:3rem;flex-wrap:wrap}
+.contact-link{display:flex;flex-direction:column;align-items:center;gap:10px;text-decoration:none;transition:all 0.3s;padding:1.5rem 2rem;border:1px solid var(--border);min-width:130px}
+.contact-link:hover{border-color:var(--gold);background:rgba(201,168,76,0.04);transform:translateY(-4px)}
+.contact-link svg{width:22px;height:22px;stroke:var(--gold);fill:none;stroke-width:1.5}
+.contact-link span{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--text-muted);transition:color 0.3s}
+.contact-link:hover span{color:var(--gold)}
+footer{padding:2rem 6rem;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}
+footer p{font-size:11px;letter-spacing:1.5px;color:var(--text-muted)}
+.footer-logo{font-family:'Cormorant Garamond',serif;font-size:18px;color:var(--gold);letter-spacing:1px}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity 0.8s ease,transform 0.8s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.4;transform:scale(0.7)}}
+@media(max-width:1024px){
+  nav{padding:1.5rem 2rem}
+  section{padding:5rem 2rem}
+  .hero{grid-template-columns:1fr;min-height:auto}
+  .hero-left{padding:8rem 2rem 2rem}
+  .hero-right{padding:2rem;justify-content:center}
+  .about-grid,.skills-layout{grid-template-columns:1fr;gap:3rem}
+  .projects-grid{grid-template-columns:1fr}
+  .project-card.featured{grid-column:span 1}
+  footer{padding:2rem;flex-direction:column;gap:1rem;text-align:center}
+  .hero-visual{width:280px;height:280px}
+  .stats-float.s1{bottom:-10px;left:-10px}
+  .stats-float.s2{top:-10px;right:-10px}
+  .stats-float.s3{top:50%;right:-42px;transform:translateY(-50%)}
+}
+@media(max-width:600px){
+  .hero-visual{width:220px;height:220px}
+  .stats-float{padding:10px 12px}
+  .stats-float.s3{right:-28px}
+  .stat-val{font-size:20px}
+  .nav-links{gap:1rem}
+  nav{padding:1.2rem 1rem}
+  .research-meta{gap:1.5rem}
+  .avatar-initials{font-size:52px}
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<nav>
+  <a class="nav-logo" href="#">MMI</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#research">Research</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section class="hero" id="home">
+  <div class="hero-glow"></div>
+  <div class="hero-left">
+    <p class="hero-eyebrow">ML Engineer &amp; Researcher</p>
+    <h1 class="hero-name">M <em>Muzammil</em><br>Irshad</h1>
+    <p class="hero-tagline">Building Intelligent Systems · Advancing AI Research</p>
+    <p class="hero-desc">A driven Computer Science student at University of Education, Lahore — engineering machine learning systems at the intersection of deep learning, computer vision, and cybersecurity research.</p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn-gold">View Projects</a>
+      <a href="#contact" class="btn-ghost">Get in Touch</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-visual">
+      <div class="avatar-ring"></div>
+      <div class="avatar-ring-2"></div>
+      <div class="avatar-core">
+        <span class="avatar-initials">MI</span>
+      </div>
+      <div class="stats-float s1">
+        <div class="stat-val">3.66</div>
+        <div class="stat-label">CGPA</div>
+      </div>
+      <div class="stats-float s2">
+        <div class="stat-val">5+</div>
+        <div class="stat-label">Projects</div>
+      </div>
+      <div class="stats-float s3">
+        <div class="stat-val">6th</div>
+        <div class="stat-label">Semester</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="section-tag">About</div>
+  <h2 class="section-title">Crafting <em>Intelligence</em><br>From Data</h2>
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <p>I am a 6th semester BS Computer Science student at the University of Education, Lahore — Vehari Campus, with a strong academic record and a clear, ambitious trajectory toward becoming a Machine Learning Engineer.</p>
+      <p>My journey spans classical ML, deep learning, and computer vision — with hands-on projects already built and more in active development. But my vision does not stop there. I am steadily advancing toward the frontier of Agentic AI — building systems that don't just predict, but reason, plan, and act autonomously.</p>
+      <p>Beyond coursework, I am actively conducting research in cybersecurity — applying adaptive machine learning to detect insider behavioral threats under real-world conditions of concept drift. I believe intelligence, when engineered responsibly, makes both systems and societies safer.</p>
+    </div>
+    <div class="reveal">
+      <div class="about-detail-grid">
+        <div class="about-detail-item">
+          <div class="detail-label">Institution</div>
+          <div class="detail-val">University of Education, Lahore</div>
+        </div>
+        <div class="about-detail-item">
+          <div class="detail-label">Campus</div>
+          <div class="detail-val">Vehari Campus</div>
+        </div>
+        <div class="about-detail-item">
+          <div class="detail-label">Degree</div>
+          <div class="detail-val">BS Computer Science</div>
+        </div>
+        <div class="about-detail-item">
+          <div class="detail-label">Semester</div>
+          <div class="detail-val">6th Semester</div>
+        </div>
+        <div class="about-detail-item" style="grid-column:span 2">
+          <div class="detail-label">CGPA</div>
+          <span class="cgpa-highlight">3.66</span>
+          <div style="font-size:11px;color:var(--text-muted);letter-spacing:1px">Academic Excellence</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects" class="projects-section">
+  <div class="section-tag">Projects</div>
+  <h2 class="section-title">Systems <em>Built</em><br>With Purpose</h2>
+  <div class="projects-grid reveal">
+    <div class="project-card featured">
+      <div class="project-num">001 — Featured</div>
+      <div class="project-domain">Deep Learning · Medical AI</div>
+      <div class="project-title">Bone Fracture Detection<br>from X-Ray Images</div>
+      <p class="project-desc">An advanced deep learning system using convolutional neural networks to detect bone fractures from radiographic X-ray images. Trained on medical imaging datasets to assist diagnostic workflows — pushing the boundaries of AI in healthcare.</p>
+      <div class="in-progress">In Progress</div>
+      <div class="project-tags">
+        <span class="ptag">TensorFlow</span><span class="ptag">CNN</span><span class="ptag">Medical AI</span><span class="ptag">Transfer Learning</span>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-num">002</div>
+      <div class="project-domain">Computer Vision</div>
+      <div class="project-title">Face Mask Detection</div>
+      <p class="project-desc">Real-time face mask detection using deep learning, identifying masked and unmasked individuals from live video streams and static images.</p>
+      <div class="project-tags">
+        <span class="ptag">Deep Learning</span><span class="ptag">OpenCV</span>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-num">003</div>
+      <div class="project-domain">Cybersecurity · ML</div>
+      <div class="project-title">Network Intrusion Detection</div>
+      <p class="project-desc">ML-powered model for detecting anomalous network traffic and classifying intrusion types — supporting proactive cybersecurity threat response.</p>
+      <div class="in-progress">In Progress</div>
+      <div class="project-tags">
+        <span class="ptag">Scikit-Learn</span><span class="ptag">Security</span>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-num">004</div>
+      <div class="project-domain">NLP · Classification</div>
+      <div class="project-title">Email Classifier</div>
+      <p class="project-desc">Intelligent email classification using NLP to categorize emails with high accuracy, filtering spam and organizing communication pipelines.</p>
+      <div class="project-tags">
+        <span class="ptag">NLP</span><span class="ptag">TF-IDF</span><span class="ptag">Python</span>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-num">005</div>
+      <div class="project-domain">NLP · Media</div>
+      <div class="project-title">News Classifier</div>
+      <p class="project-desc">Automated news article classification system categorizing content into relevant topics using machine learning and text feature engineering.</p>
+      <div class="project-tags">
+        <span class="ptag">TF-IDF</span><span class="ptag">Scikit-Learn</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="section-tag">Skills</div>
+  <h2 class="section-title">Technical <em>Arsenal</em></h2>
+  <div class="skills-layout">
+    <div class="reveal">
+      <div class="skill-cat-title">Core Skills</div>
+      <div class="skill-bar-item">
+        <div class="skill-bar-label"><span>Python</span><span>100%</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill" style="width:100%"></div></div>
+      </div>
+      <div class="skill-bar-item">
+        <div class="skill-bar-label"><span>Machine Learning</span><span>90%</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill" style="width:90%"></div></div>
+      </div>
+      <div class="skill-bar-item">
+        <div class="skill-bar-label"><span>Deep Learning</span><span>50%</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill" style="width:50%"></div></div>
+      </div>
+      <div class="skill-bar-item">
+        <div class="skill-bar-label"><span>NLP</span><span>30%</span></div>
+        <div class="skill-bar-track"><div class="skill-bar-fill" style="width:30%"></div></div>
+      </div>
+    </div>
+    <div class="reveal">
+      <span class="sub-lbl">Languages</span>
+      <div class="skill-pills" style="margin-bottom:0.5rem">
+        <span class="skill-pill">Python</span><span class="skill-pill">SQL</span><span class="skill-pill">Bash</span>
+      </div>
+      <span class="sub-lbl">Data Analysis</span>
+      <div class="skill-pills" style="margin-bottom:0.5rem">
+        <span class="skill-pill">NumPy</span><span class="skill-pill">Pandas</span><span class="skill-pill">Matplotlib</span><span class="skill-pill">Seaborn</span>
+      </div>
+      <span class="sub-lbl">Machine Learning</span>
+      <div class="skill-pills" style="margin-bottom:0.5rem">
+        <span class="skill-pill">Scikit-Learn</span><span class="skill-pill">XGBoost</span><span class="skill-pill">Feature Engineering</span><span class="skill-pill">Model Evaluation</span>
+      </div>
+      <span class="sub-lbl">Deep Learning</span>
+      <div class="skill-pills" style="margin-bottom:0.5rem">
+        <span class="skill-pill">TensorFlow</span><span class="skill-pill">Keras</span><span class="skill-pill">Transfer Learning</span><span class="skill-pill">CNN</span>
+      </div>
+      <span class="sub-lbl">NLP</span>
+      <div class="skill-pills" style="margin-bottom:0.5rem">
+        <span class="skill-pill">NLTK</span><span class="skill-pill">TF-IDF</span><span class="skill-pill">Text Classification</span>
+      </div>
+      <span class="sub-lbl">Computer Vision</span>
+      <div class="skill-pills" style="margin-bottom:0.5rem">
+        <span class="skill-pill">OpenCV</span><span class="skill-pill">Image Processing</span><span class="skill-pill">Object Detection</span>
+      </div>
+      <span class="sub-lbl">Tools &amp; Platforms</span>
+      <div class="skill-pills">
+        <span class="skill-pill">Google Colab</span><span class="skill-pill">Jupyter</span><span class="skill-pill">Git &amp; GitHub</span><span class="skill-pill">Kaggle</span><span class="skill-pill">VS Code</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="research" class="research-section">
+  <div class="section-tag">Research</div>
+  <h2 class="section-title">Active <em>Research</em><br>Pursuits</h2>
+  <div class="research-card reveal">
+    <div class="research-domain">Domain — Cybersecurity × Machine Learning</div>
+    <div class="research-title">Adaptive and Incremental Approaches to Detect Behavioral Insider Threats Under Concept Drift</div>
+    <p class="research-desc">This research investigates how machine learning models can be made adaptive and incrementally updatable to detect insider behavioral threats in dynamic environments — particularly under concept drift, where the statistical properties of data shift over time. Traditional static models fail in such settings. The work explores drift detection algorithms, online learning, and incremental model updates to ensure sustained detection accuracy against evolving insider threat patterns — contributing to behavioral analytics, adaptive ML, and enterprise cybersecurity.</p>
+    <div class="research-meta">
+      <div>
+        <div class="rm-label">Status</div>
+        <div class="rm-val">Active — Ongoing</div>
+      </div>
+      <div>
+        <div class="rm-label">Domain</div>
+        <div class="rm-val">Cybersecurity</div>
+      </div>
+      <div>
+        <div class="rm-label">Focus</div>
+        <div class="rm-val">Insider Threat Detection</div>
+      </div>
+      <div>
+        <div class="rm-label">Methods</div>
+        <div class="rm-val">Adaptive ML · Concept Drift</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="contact-inner">
+    <div class="section-tag">Contact</div>
+    <h2 class="section-title">Let's <em>Connect</em></h2>
+    <p style="font-size:15px;color:var(--text-muted);line-height:1.9;margin-top:-2rem">Open to collaborations, research discussions, and opportunities in ML Engineering. Let's build something meaningful.</p>
+    <div class="contact-links reveal">
+      <a href="mailto:muzammilirshad261@gmail.com" class="contact-link">
+        <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        <span>Email</span>
+      </a>
+      <a href="https://github.com/Muzammil-ML-Projects" target="_blank" class="contact-link">
+        <svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+        <span>GitHub</span>
+      </a>
+      <a href="https://www.linkedin.com/in/muhammad-muzammil-irshad-05b863333" target="_blank" class="contact-link">
+        <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        <span>LinkedIn</span>
+      </a>
+      <a href="https://www.kaggle.com/mmuzammilirshad" target="_blank" class="contact-link">
+        <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+        <span>Kaggle</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span class="footer-logo">MMI</span>
+  <p>© 2025 M Muzammil Irshad — ML Engineer &amp; Researcher</p>
+  <p style="color:var(--gold-dim)">Vehari, Punjab, Pakistan</p>
+</footer>
+
+<script>
+const cursor=document.getElementById('cursor');
+const ring=document.getElementById('cursorRing');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{
+  mx=e.clientX;my=e.clientY;
+  cursor.style.left=mx+'px';cursor.style.top=my+'px';
+});
+(function loop(){
+  rx+=(mx-rx)*0.12;ry+=(my-ry)*0.12;
+  ring.style.left=rx+'px';ring.style.top=ry+'px';
+  requestAnimationFrame(loop);
+})();
+document.querySelectorAll('a,button,.project-card,.contact-link,.skill-pill').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{
+    cursor.style.transform='translate(-50%,-50%) scale(2.5)';
+    ring.style.transform='translate(-50%,-50%) scale(1.5)';
+    ring.style.borderColor='rgba(201,168,76,0.8)';
+  });
+  el.addEventListener('mouseleave',()=>{
+    cursor.style.transform='translate(-50%,-50%) scale(1)';
+    ring.style.transform='translate(-50%,-50%) scale(1)';
+    ring.style.borderColor='rgba(201,168,76,0.5)';
+  });
+});
+
+function checkReveal(){
+  document.querySelectorAll('.reveal').forEach(el=>{
+    if(el.getBoundingClientRect().top < window.innerHeight-50){
+      el.classList.add('visible');
+      el.querySelectorAll('.skill-bar-fill').forEach(b=>b.classList.add('go'));
+    }
+  });
+}
+checkReveal();
+window.addEventListener('scroll',checkReveal,{passive:true});
+setTimeout(checkReveal,200);
+setTimeout(checkReveal,600);
+</script>
+</body>
+</html>
